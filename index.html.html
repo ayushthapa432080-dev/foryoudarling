@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #faf7f2;
+            background-image: radial-gradient(#e5e0d8 0.8px, transparent 0.8px);
+            background-size: 20px 20px;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- SCREEN 1: CUTE CAT INTRO --- */
+        #screen1 {
+            text-align: center;
+            animation: popIn 0.6s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .cat-box {
+            width: 180px;
+            height: 160px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+        #screen1 h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #6d1b1b;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        #screen1 p {
+            font-size: 13px;
+            font-weight: 600;
+            color: #8c3b3b;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: relative;
+        }
+        .circle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: #b83232;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(184, 50, 50, 0.35);
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circle-btn:hover { transform: scale(1.12); background: #9e2424; }
+
+        /* --- SCREEN 2: CLICK ME HEART --- */
+        #screen2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .click-heart-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .big-red-heart {
+            font-size: 48px;
+            color: #b81d1d;
+            filter: drop-shadow(0 4px 8px rgba(184, 29, 29, 0.3));
+        }
+        .click-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #7a2828;
+            border-bottom: 1.5px solid #7a2828;
+            padding-bottom: 2px;
+        }
+
+        /* --- SCREEN 3: TREE ANIMATION & TIMER --- */
+        #screen3 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .ground-line {
+            position: absolute;
+            bottom: 12%;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: #333;
+        }
+
+        /* Left side Timer & Letter Button */
+        #leftInfo {
+            position: absolute;
+            left: 12%;
+            bottom: 16%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            text-align: left;
+            z-index: 10;
+        }
+        #leftInfo.visible { opacity: 1; }
+
+        .letter-heart-btn {
+            width: 75px;
+            height: 75px;
+            background: #d92626;
+            position: relative;
+            transform: rotate(-45deg);
+            margin: 0 0 35px 25px;
+            cursor: pointer;
+            box-shadow: -5px 5px 15px rgba(217, 38, 38, 0.4);
+            animation: beat 1.2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .letter-heart-btn::before,
+        .letter-heart-btn::after {
+            content: "";
+            width: 75px;
+            height: 75px;
+            background: #d92626;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .letter-heart-btn::before { top: -37.5px; left: 0; }
+        .letter-heart-btn::after { left: 37.5px; top: 0; }
+        .letter-heart-btn span {
+            position: relative;
+            z-index: 5;
+            transform: rotate(45deg);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        @keyframes beat {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.08); }
+        }
+
+        .timer-label {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        .timer-digits {
+            font-size: 28px;
+            font-weight: 600;
+            color: #222;
+        }
+        .timer-digits small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+            margin-right: 8px;
+        }
+
+        /* --- SCREEN 4: LETTER, PHOTOS & MUSIC MODAL --- */
+        #letterModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 10, 15, 0.78);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+            padding: 20px;
+        }
+        #letterModal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: #fffdf9;
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 88vh;
+            padding: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            border: 2px solid #f3d5d5;
+            position: relative;
+            overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .close-modal:hover { color: #b83232; }
+
+        /* 3D Rotating Photos */
+        .gallery-box {
+            width: 240px;
+            height: 240px;
+            perspective: 900px;
+            margin: 15px auto;
+            flex-shrink: 0;
+        }
+        .spinner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin3d 14s infinite linear;
+        }
+        .spinner:hover { animation-play-state: paused; }
+        .spinner img {
+            width: 165px;
+            height: 165px;
+            position: absolute;
+            left: 37px;
+            top: 37px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .spinner img:nth-child(1) { transform: rotateY(0deg) translateZ(135px); }
+        .spinner img:nth-child(2) { transform: rotateY(120deg) translateZ(135px); }
+        .spinner img:nth-child(3) { transform: rotateY(240deg) translateZ(135px); }
+        @keyframes spin3d {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* Message Text with Scrollbar */
+        .letter-content {
+            flex: 1;
+            min-width: 290px;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding-right: 12px;
+            text-align: left;
+            user-select: text;
+        }
+        .letter-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-content::-webkit-scrollbar-track {
+            background: #fdf2f2;
+            border-radius: 10px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background: #e29595;
+            border-radius: 10px;
+        }
+        .letter-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #b83232;
+            font-size: 24px;
+            margin-bottom: 14px;
+            position: sticky;
+            top: 0;
+            background: #fffdf9;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #f5dede;
+        }
+        .letter-content p {
+            color: #3a3a3a;
+            line-height: 1.75;
+            font-size: 14.5px;
+            margin-bottom: 14px;
+        }
+        #bgMusic {
+            width: 100%;
+            max-width: 360px;
+            margin-top: 8px;
+        }
+
+        /* --- MOBILE RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 700px) {
+            .ground-line {
+                bottom: 22%;
+            }
+            #leftInfo {
+                left: 6%;
+                right: 6%;
+                bottom: 4%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .letter-heart-btn {
+                width: 54px;
+                height: 54px;
+                margin: 0 0 26px 0;
+            }
+            .letter-heart-btn::before,
+            .letter-heart-btn::after {
+                width: 54px;
+                height: 54px;
+            }
+            .letter-heart-btn::before { top: -27px; }
+            .letter-heart-btn::after { left: 27px; }
+            .letter-heart-btn span { font-size: 13px; }
+            .timer-label { font-size: 14px; margin-bottom: 2px; }
+            .timer-digits { font-size: 19px; }
+            .timer-digits small { font-size: 12px; margin-right: 5px; }
+            .modal-card { padding: 22px 18px; }
+            .gallery-box { width: 200px; height: 200px; margin: 5px auto; }
+            .spinner img { width: 135px; height: 135px; left: 32px; top: 32px; }
+            .spinner img:nth-child(1) { transform: rotateY(0deg) translateZ(110px); }
+            .spinner img:nth-child(2) { transform: rotateY(120deg) translateZ(110px); }
+            .spinner img:nth-child(3) { transform: rotateY(240deg) translateZ(110px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: Cute Cat Intro -->
+    <div id="screen1">
+        <div class="cat-box">
+            <svg viewBox="0 0 200 180" width="180" height="160">
+                <circle cx="100" cy="105" r="58" fill="#ffd6e0" opacity="0.7"/>
+                <circle cx="42" cy="58" r="12" fill="none" stroke="#9b7ede" stroke-width="2.5" stroke-dasharray="6 3"/>
+                <circle cx="98" cy="35" r="13" fill="none" stroke="#ff758f" stroke-width="2.5" stroke-dasharray="6 3"/>
+                <circle cx="155" cy="62" r="12" fill="none" stroke="#5aa9e6" stroke-width="2.5" stroke-dasharray="6 3"/>
+                <path d="M58 155 L58 95 Q58 75 68 62 L75 45 L88 60 Q100 57 112 60 L125 45 L132 62 Q142 75 142 95 L142 155" fill="#fff" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="82" cy="95" r="7" fill="#2b2b2b"/>
+                <circle cx="118" cy="95" r="7" fill="#2b2b2b"/>
+                <path d="M92 97 Q96 103 100 97 Q104 103 108 97" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="74" cy="110" rx="11" ry="7" fill="#ff9ebb"/>
+                <ellipse cx="126" cy="110" rx="11" ry="7" fill="#ff9ebb"/>
+                <path d="M55 125 Q68 120 66 135" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M145 125 Q132 120 134 135" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1>HEY BABY!</h1>
+        <p>WOULD YOU LIKE TO SEE YOUR GIFT?</p>
+        <div class="btn-group">
+            <button class="circle-btn" id="noBtn" onmouseover="dodgeBtn()" onclick="dodgeBtn()">✖</button>
+            <button class="circle-btn" onclick="goToScreen2()">✔</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: Click Me Heart -->
+    <div id="screen2" class="hidden" onclick="startTreeScene()">
+        <div class="click-heart-wrap">
+            <div class="big-red-heart">❤</div>
+            <div class="click-text">Click me, love</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: Growing Heart Tree -->
+    <div id="screen3" class="hidden">
+        <canvas id="treeCanvas"></canvas>
+        <div class="ground-line"></div>
+
+        <div id="leftInfo">
+            <div class="letter-heart-btn" onclick="openLetter()">
+                <span>Letter</span>
+            </div>
+            <div class="timer-label">Our time together...</div>
+            <div class="timer-digits" id="timerDisplay">
+                0<small>days</small> 0<small>hrs</small> 0<small>min</small> 0<small>sec</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: Letter, Photos & Alfaaz Audio -->
+    <div id="letterModal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeLetter()">×</button>
+
+            <!-- Rotating 3D Photos -->
+            <div class="gallery-box">
+                <div class="spinner">
+                    <img src="WhatsApp Image 2026-12-15 at 8.29.37 PM (1).jpeg" alt="Memory 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400'">
+                    <img src="WhatsApp Image 2026-12-15 at 8.29.37 PM.jpeg" alt="Memory 2" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400'">
+                    <img src="WhatsApp Image 2026-12-15 at 8.29.36 PM.jpeg" alt="Memory 3" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=400'">
+                </div>
+            </div>
+
+            <!-- Message -->
+            <div class="letter-content">
+                <h2>Hi babe 😘</h2>
+                <p>
+                    Almost 4 months ko bhet, kura, ra sabai feelings paxi finally hami relationship ma baseko pani aja 1 month pura vayo ❤️. Sachhai vanda, pahila malai kunai pani date haru kei yaad hunna thiyo k, tara timi mero life ma aayepaxi ta sabai kura yaad hunxa hau—dinkai herxu hami sangai vako kati din vayo vanera, ani harek din timi sanga bitako moments haru samjhera khusi lagxa. Malai ta jahile k kahile 1 year hunxa jasto vaisakyo, hamro relationship ko 1 year manauna kassam yesto excited xu k, kinaki ahile samma 1 barsa koi sanga pugya xaina. Tara aru le kati vayo vanda ta maile consultancy vari 5 years vaisakyo vandeko xu 😂, ani college ma xai Aug 31 batai ko vanya xu—ra ma pani tehi manxu tara 😝, ani teso garda xai aja 106 days hudo raixa! ❤️
+                </p>
+                <p>
+                    I truly feel so lucky to have you as my life partner. Timi sanga vaye paxi malai jindagi ko sabai vanda thulo khusi bheteko jasto lagxa. Hami beech distance aaye pani, ma timi sanga long distance relationship ma basna pani purai ready xu, kina ki distance le mero maya kahile kam garna sakdaina.
+                </p>
+                <p>
+                    Mann ma ta kahilekahi kina hola, k hola vanera obviously dherai kura haru auxa, tara maile timilai kahile kei sodhina—kina ki ma timro harek decision lai dil dekhi respect garxu, ra timro khusi nai mero lagi sabai vanda thulo kura ho. Tara euta kura sachhai vannu parda sanu, kahilekahi malai alikati jealousy ra darr lagxa—kina ki ahile samma jindagi ma sabai le malai easily replaceable jasto treat gardai aaye, ani tehi past experiences le garda man ma kahilekahi "ma pani feri replace hunxu ki" vanne darr auxa. Tara timi aayepaxi maile bujheko xu ki timi aru jasto xainau, ra timi mero saath ma xau vanne kura le nai malai sabai vanda dherai himmat dinxa.
+                </p>
+                <p>
+                    Jaba taile ma sanga relationship ma basdina vanya this ni, malai teti vanda ta mero sabai sakkiyo jasto vako thiyo k… malai jasto sukai hos, jindagi tai sanga bitaunu xa. Kassam yesto darr lagxa ni timilai gumauna—yesto ramri xes, ani ma vanda ramro le lagde vani? 😅 Ani jaba ta rude vayera bolxes ni, mero man ta vatvati polxa k, tara feri aafai sochxu "bichari kati thakera aako holi" vanera. Aja pani tehi kura ani aru k-k kura le dimag hang vayera tessai class gako thiyo. Malai jasari vayeni, jasto situation aaye pani, bas timi sangai basnu xa k sanu… malai aru kei chaidaina, tehi ho sadhai yesari nai maya, care, ra saath dinu, aru vanya ta k xa ra.
+                </p>
+                <p>
+                    Ani euta kura kaile nabirsinu hai—ausadhi sadhai time ma khanu, khana haru ramro sanga time ma khanu, ra kunai kura ko pani dherai tension linu haina. Ma sadhai terai lagi xu k sanu, kei vayo ki sidhai malai vannu, call garnu—ma jun bela pani terai lagi available xu. ❤️
+                </p>
+                <p>
+                    <strong>Happy 1 month (or 106 days 😉) anniversary my love! Thank you for coming into my life and making every day so special. I love you so much sanu, forever and always! ❤️✨</strong>
+                </p>
+
+                <audio id="bgMusic" controls preload="auto" src="alfaaz.mp3.mp3"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startDate = new Date("2026-08-31T00:00:00");
+        const START_SECONDS = 2 * 60 + 8; // 2:08
+        const bgMusic = document.getElementById('bgMusic');
+        let playPromise = null;
+
+        function seekToStartPoint() {
+            if (!bgMusic || !Number.isFinite(bgMusic.duration)) return;
+            if (bgMusic.duration > START_SECONDS) {
+                bgMusic.currentTime = START_SECONDS;
+            }
+        }
+
+        if (bgMusic) {
+            bgMusic.addEventListener('loadedmetadata', seekToStartPoint);
+            bgMusic.addEventListener('ended', () => {
+                seekToStartPoint();
+                if (document.getElementById('letterModal').classList.contains('open')) {
+                    playPromise = bgMusic.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => { playPromise = null; }).catch(() => { playPromise = null; });
+                    }
+                }
+            });
+        }
+
+        function dodgeBtn() {
+            const btn = document.getElementById('noBtn');
+            const x = (Math.random() - 0.5) * 260;
+            const y = (Math.random() - 0.5) * 200;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function goToScreen2() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+        }
+
+        function startTreeScene() {
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.remove('hidden');
+            initCanvasAnimation();
+        }
+
+        function openLetter() {
+            document.getElementById('letterModal').classList.add('open');
+            if (!bgMusic) return;
+
+            bgMusic.muted = false;
+            bgMusic.volume = 1.0;
+
+            if (bgMusic.readyState >= 1) {
+                seekToStartPoint();
+            }
+
+            playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        playPromise = null;
+                        seekToStartPoint();
+                    })
+                    .catch(err => {
+                        playPromise = null;
+                        if (err.name !== 'AbortError') {
+                            console.error("Audio play failed:", err);
+                        }
+                    });
+            }
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').classList.remove('open');
+            if (!bgMusic) return;
+
+            if (playPromise !== undefined && playPromise !== null) {
+                playPromise
+                    .then(() => {
+                        bgMusic.pause();
+                        seekToStartPoint();
+                    })
+                    .catch(() => {
+                        seekToStartPoint();
+                    });
+            } else {
+                bgMusic.pause();
+                seekToStartPoint();
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            let diff = Math.max(0, now - startDate);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timerDisplay').innerHTML =
+                `${days}<small>days</small> ${hours}<small>hrs</small> ${mins}<small>min</small> ${secs}<small>sec</small>`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- CANVAS HEART TREE ANIMATION ---
+        function initCanvasAnimation() {
+            const canvas = document.getElementById('treeCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const isMobile = canvas.width <= 700;
+            const groundY = isMobile ? canvas.height * 0.78 : canvas.height * 0.88;
+            const treeX = isMobile ? canvas.width * 0.5 : canvas.width * 0.62;
+
+            let phase = 'seed';
+            let seedY = canvas.height * 0.35;
+            let branches = [];
+            let hearts = [];
+            const colors = ['#ff1e56', '#ffac41', '#ff4d6d', '#ff758f', '#f72585', '#ffd166', '#e63946', '#ff6b81', '#ff0055'];
+
+            function drawHeart(x, y, size, color, angle = 0) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-size / 2, -size / 2, -size, size / 3, 0, size);
+                ctx.bezierCurveTo(size, size / 3, size / 2, -size / 2, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function generateHeartLeaves() {
+                const scaleFactor = isMobile ? 0.0085 : 0.0125;
+                const scale = Math.min(canvas.width, canvas.height) * scaleFactor;
+                const centerY = groundY - (scale * 24);
+
+                for (let i = 0; i < 2850; i++) {
+                    const t = Math.random() * Math.PI * 2;
+                    const r = Math.sqrt(Math.random());
+                    const hx = 16 * Math.pow(Math.sin(t), 3);
+                    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+                    hearts.push({
+                        x: treeX + hx * scale * r,
+                        y: centerY + hy * scale * r,
+                        targetSize: (isMobile ? 4 : 5) + Math.random() * (isMobile ? 6 : 8),
+                        currentSize: 0,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        angle: (Math.random() - 0.5) * 1.2,
+                        delay: Math.pow(Math.random(), 1.5) * 100
+                    });
+                }
+            }
+
+            function buildBranches(x, y, len, angle, width, depth) {
+                if (depth === 0) return;
+                const endX = x + len * Math.sin(angle);
+                const endY = y - len * Math.cos(angle);
+
+                branches.push({
+                    x1: x, y1: y, x2: endX, y2: endY,
+                    width: width,
+                    progress: 0,
+                    depth: depth
+                });
+
+                buildBranches(endX, endY, len * 0.77, angle - 0.42, width * 0.68, depth - 1);
+                buildBranches(endX, endY, len * 0.77, angle + 0.38, width * 0.68, depth - 1);
+            }
+
+            const trunkLen = Math.min(canvas.height * (isMobile ? 0.12 : 0.17), isMobile ? 95 : 130);
+            buildBranches(treeX, groundY, trunkLen, -0.05, isMobile ? 12 : 16, 6);
+            generateHeartLeaves();
+
+            let frame = 0;
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (phase === 'seed') {
+                    ctx.font = "italic 22px 'Playfair Display', serif";
+                    ctx.fillStyle = "#5c2a2a";
+                    ctx.fillText("I love you", treeX - 85, seedY - 12);
+                    drawHeart(treeX, seedY, 18, "#d92626");
+
+                    seedY += 4.5;
+                    if (seedY >= groundY - 10) {
+                        phase = 'grow';
+                    }
+                }
+
+                if (phase === 'grow' || phase === 'bloom' || phase === 'done') {
+                    let allGrown = true;
+                    branches.forEach(b => {
+                        const startFrame = (6 - b.depth) * 18;
+                        if (frame > startFrame) {
+                            if (b.progress < 1) {
+                                b.progress = Math.min(1, b.progress + 0.045);
+                                allGrown = false;
+                            }
+                            const curX = b.x1 + (b.x2 - b.x1) * b.progress;
+                            const curY = b.y1 + (b.y2 - b.y1) * b.progress;
+
+                            ctx.beginPath();
+                            ctx.moveTo(b.x1, b.y1);
+                            ctx.lineTo(curX, curY);
+                            ctx.strokeStyle = "#6e351a";
+                            ctx.lineWidth = b.width;
+                            ctx.lineCap = "round";
+                            ctx.stroke();
+                        } else {
+                            allGrown = false;
+                        }
+                    });
+
+                    if (allGrown && phase === 'grow') {
+                        phase = 'bloom';
+                        frame = 0;
+                    }
+                }
+
+                if (phase === 'bloom' || phase === 'done') {
+                    let allBloomed = true;
+                    hearts.forEach(h => {
+                        if (frame > h.delay) {
+                            if (h.currentSize < h.targetSize) {
+                                h.currentSize += 0.25;
+                                allBloomed = false;
+                            }
+                            drawHeart(h.x, h.y, h.currentSize, h.color, h.angle);
+                        } else {
+                            allBloomed = false;
+                        }
+                    });
+
+                    if (allBloomed && phase === 'bloom') {
+                        phase = 'done';
+                        document.getElementById('leftInfo').classList.add('visible');
+                    }
+                }
+
+                frame++;
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
